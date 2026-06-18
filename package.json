@@ -1,0 +1,23 @@
+{
+  "name": "h3c-config-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "H3C 设备配置可视化生成工具（基于 h3c-config-helper Skill 数据）",
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n srv,web -c blue,green \"npm:dev:server\" \"npm:dev:web\"",
+    "dev:server": "npm -w server run dev",
+    "dev:web": "npm -w web run dev",
+    "build": "npm -w server run build && npm -w web run build",
+    "dev:bg": "sh scripts/dev-bg.sh start",
+    "dev:bg:stop": "sh scripts/dev-bg.sh stop",
+    "dev:bg:logs": "sh scripts/dev-bg.sh logs",
+    "dev:bg:status": "sh scripts/dev-bg.sh status"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

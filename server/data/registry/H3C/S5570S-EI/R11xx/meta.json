@@ -1,0 +1,33 @@
+{
+  "vendor": "H3C",
+  "vendor_display": "新华三",
+  "family": "S5570S-EI系列",
+  "model": "S5570S-EI",
+  "model_aliases": [
+    "S5570-EI",
+    "S5570S-HI"
+  ],
+  "version": "R11xx",
+  "cli_os": "Comware V7",
+  "doc_base_url": "https://www.h3c.com/cn/",
+  "commands_file": null,
+  "chapters_file": "chapters.json",
+  "guide_files": [],
+  "coverage": {
+    "subsystems": [
+      "basic",
+      "virtualization",
+      "l2",
+      "l3_service",
+      "routing",
+      "acl_qos",
+      "security",
+      "reliability",
+      "mgmt"
+    ],
+    "command_count": 0,
+    "chapter_count": 68
+  },
+  "built_at": "2026-06-17",
+  "notes": "从 H3C S5570S-EI R11xx 配置手册 PDF 自动提取，包含基础/二层/三层/路由/安全/可靠性/管理配置指导"
+}

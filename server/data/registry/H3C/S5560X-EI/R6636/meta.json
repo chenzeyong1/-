@@ -1,0 +1,20 @@
+{
+  "vendor": "H3C",
+  "vendor_display": "新华三",
+  "family": "S5560X-EI_S5000系列",
+  "model": "S5560X-EI",
+  "model_aliases": ["S6520X-EI", "S6520-SI", "S5560X-HI", "S5000-EI", "MS4600"],
+  "version": "R6636",
+  "cli_os": "Comware V7",
+  "doc_base_url": "https://www.h3c.com/cn/",
+  "commands_file": "commands.json",
+  "chapters_file": "chapters.json",
+  "guide_files": ["guide-vlan.json"],
+  "coverage": {
+    "subsystems": ["VLAN", "Interface", "FTP", "ARP", "DHCP"],
+    "command_count": 52,
+    "chapter_count": 16
+  },
+  "built_at": "2026-05-29T18:22:10+08:00",
+  "notes": "H3C S5560X-EI / S6520X-EI 共享语料，Comware V7 R6636"
+}

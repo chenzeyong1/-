@@ -1,0 +1,1757 @@
+{
+  "meta": {
+    "vendor": "H3C",
+    "model": "S5570S-EI",
+    "version": "R11xx",
+    "source": "H3C S5570S-EI&S5500V3-SI配置指导-R11xx",
+    "generated_by": "parse_h3c_knowledge.py"
+  },
+  "groups": [
+    {
+      "id": "basic",
+      "title": "基础配置指导",
+      "chapters": [
+        {
+          "no": "1",
+          "title": "CLI命令行接口",
+          "keyword": "CLI简介",
+          "found_at_line": 786,
+          "config_examples": [
+            [
+              "system-view"
+            ],
+            [
+              "<Sysname> ?"
+            ],
+            [
+              "<Sysname> terminal ?"
+            ]
+          ],
+          "config_steps": [
+            "1. 配置限制和指导",
+            "2. 配置步骤",
+            "2. 配置步骤"
+          ]
+        },
+        {
+          "no": "2",
+          "title": "RBAC用户角色",
+          "keyword": "RBAC简介",
+          "found_at_line": 2419,
+          "config_examples": [
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ]
+          ],
+          "config_steps": []
+        },
+        {
+          "no": "3",
+          "title": "登录设备",
+          "keyword": "通过Console口登录",
+          "found_at_line": 5002,
+          "config_examples": [
+            [
+              "system-view",
+              "line aux 0",
+              " authentication-mode none",
+              " user-role network-admin",
+              " quit",
+              "line aux 0",
+              " authentication-mode password",
+              " set authentication password simple MyPassword123",
+              " user-role network-admin",
+              " idle-timeout 10 0",
+              " quit",
+              "line aux 0",
+              " authentication-mode scheme",
+              " user-role network-admin",
+              " idle-timeout 10 0",
+              " quit"
+            ],
+            [
+              "system-view",
+              "telnet server enable",
+              "line vty 0 4",
+              " authentication-mode scheme",
+              " user-role network-operator",
+              " protocol inbound telnet",
+              " idle-timeout 10 0",
+              " quit"
+            ]
+          ],
+          "config_steps": [
+            "1. 配置通过 Console 口登录设备时无需认证（none）",
+            "2. 配置通过 Console 口登录设备时采用密码认证（password）",
+            "3. 配置通过 Console 口登录设备时采用 AAA 认证（scheme）",
+            "1. 配置限制和指导",
+            "2. 配置步骤"
+          ]
+        },
+        {
+          "no": "4",
+          "title": "FTP和TFTP",
+          "keyword": "FTP简介",
+          "found_at_line": 7562,
+          "config_examples": [
+            [
+              "system-view",
+              "ftp server enable"
+            ],
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ]
+          ],
+          "config_steps": [
+            "2. 配置限制和指导",
+            "3. 配置步骤",
+            "2. 配置步骤"
+          ]
+        },
+        {
+          "no": "5",
+          "title": "文件系统管理",
+          "keyword": "文件系统简介",
+          "found_at_line": -1,
+          "config_examples": [],
+          "config_steps": []
+        },
+        {
+          "no": "6",
+          "title": "配置文件管理",
+          "keyword": "配置文件简介",
+          "found_at_line": 9221,
+          "config_examples": [
+            [
+              "system-view",
+              " startup saved-configuration startup.cfg",
+              " startup saved-configuration backup.cfg backup",
+              "quit",
+              "display startup"
+            ],
+            [
+              "copy startup.cfg backup_20240101.cfg",
+              "system-view",
+              " archive configuration location flash:/archive prefix archive",
+              " archive configuration max 10",
+              " archive configuration interval 1440",
+              "quit"
+            ]
+          ],
+          "config_steps": [
+            "每次变更配置后必须 `save`，推荐用 `save safely`",
+            "设备重启前执行 `display startup` 确认下次加载的文件",
+            "做大变更前先 `copy startup.cfg backup_yyyymmdd.cfg` 留备份",
+            "`configuration replace file` 实现不重启的配置回滚，生产变更窗口必备",
+            "配置文件备份到 SCP 服务器可实现异地容灾（需配置 archive configuration server）"
+          ]
+        },
+        {
+          "no": "7",
+          "title": "软件升级",
+          "keyword": "软件升级简介",
+          "found_at_line": 10368,
+          "config_examples": [
+            [
+              "<Sysname> display version"
+            ],
+            [
+              "<Sysname> copy boot.bin boot_backup.bin"
+            ],
+            [
+              "<Sysname> copy system.bin system_backup.bin"
+            ]
+          ],
+          "config_steps": [
+            "标准升级顺序：备份配置→上传包→指定启动包→save→reboot→display version",
+            "IPE 包比独立 bin 包更可靠，H3C 优先推荐 IPE 格式",
+            "IRF 设备建议用 `all` 参数一次性给所有成员指定启动包",
+            "升级前用 `dir flash:` 确认存储空间充足（IPE 包约 400MB）",
+            "补丁包（patch）安装后用 `install commit` 固化，否则重启失效"
+          ]
+        },
+        {
+          "no": "8",
+          "title": "设备管理",
+          "keyword": "设备管理简介",
+          "found_at_line": -1,
+          "config_examples": [],
+          "config_steps": []
+        },
+        {
+          "no": "9",
+          "title": "自动配置",
+          "keyword": "自动配置简介",
+          "found_at_line": 10999,
+          "config_examples": [
+            [
+              "system-view",
+              "dhcp enable"
+            ],
+            [
+              "system-view",
+              "dhcp enable"
+            ],
+            [
+              "<Ctrl+D>快捷键手工终止自动配置。自动配置失败并结束后，设备将以空配置启动。"
+            ]
+          ],
+          "config_steps": [
+            "1. 配置文件类型",
+            "2. 配置文件准备过程"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "virtualization",
+      "title": "虚拟化技术配置指导",
+      "chapters": [
+        {
+          "no": "1",
+          "title": "IRF虚拟化",
+          "keyword": "IRF简介",
+          "found_at_line": 16474,
+          "config_examples": [
+            [
+              "<DeviceA> system-view",
+              " irf member 1 priority 32",
+              " interface Ten-GigabitEthernet1/0/25",
+              "  shutdown",
+              "  quit",
+              " irf-port 1/1",
+              "  port group interface Ten-GigabitEthernet1/0/25",
+              "  quit",
+              " interface Ten-GigabitEthernet1/0/25",
+              "  undo shutdown",
+              "  quit",
+              " quit",
+              "<DeviceA> save",
+              "<DeviceA> irf-port-configuration active",
+              "<DeviceB> system-view",
+              " irf member 1 renumber 2",
+              " quit",
+              "<DeviceB> save",
+              "<DeviceB> system-view",
+              " interface Ten-GigabitEthernet2/0/25",
+              "  shutdown",
+              "  quit",
+              " irf-port 2/1",
+              "  port group interface Ten-GigabitEthernet2/0/25",
+              "  quit",
+              " interface Ten-GigabitEthernet2/0/25",
+              "  undo shutdown",
+              "  quit",
+              " quit",
+              "<DeviceB> save",
+              "<DeviceB> irf-port-configuration active"
+            ],
+            [
+              "system-view",
+              " easy-irf member 1 domain 1 priority 32 irf-port1 Ten-GigabitEthernet1/0/25",
+              "quit",
+              "save",
+              "irf-port-configuration active",
+              "system-view",
+              " easy-irf member 1 renumber 2 domain 1 priority 1 irf-port1 Ten-GigabitEthernet1/0/25"
+            ]
+          ],
+          "config_steps": [
+            "IRF 配置操作顺序：修改编号（重启）→ 设优先级 → 关口 → 绑端口 → 开口 → save → active",
+            "主设备优先级建议 32，从设备保持默认 1",
+            "`easy-irf` 是快速配置命令，适合双机场景，一条命令搞定",
+            "激活前必须 `save`，否则从设备重启后配置全丢",
+            "生产环境必须配置 MAD 检测（ARP MAD 最简单），防止脑裂双主"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "二层技术-以太网交换配置指导",
+      "chapters": [
+        {
+          "no": "1",
+          "title": "MAC地址表",
+          "keyword": "MAC地址表简介",
+          "found_at_line": 21423,
+          "config_examples": [
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ]
+          ],
+          "config_steps": []
+        },
+        {
+          "no": "3",
+          "title": "以太网接口",
+          "keyword": "以太网接口简介",
+          "found_at_line": 23302,
+          "config_examples": [
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ]
+          ],
+          "config_steps": [
+            "2. 配置步骤",
+            "2. 配置限制和指导",
+            "3. 配置步骤"
+          ]
+        },
+        {
+          "no": "4",
+          "title": "以太网链路聚合",
+          "keyword": "以太网链路聚合简介",
+          "found_at_line": 24787,
+          "config_examples": [
+            [
+              "system-view",
+              "interface bridge-aggregation 1",
+              " port link-type trunk",
+              " port trunk permit vlan 10 20 30",
+              " quit",
+              "interface GigabitEthernet1/0/1",
+              " port link-aggregation group 1",
+              " quit",
+              "interface GigabitEthernet1/0/2",
+              " port link-aggregation group 1",
+              " quit",
+              "interface GigabitEthernet1/0/3",
+              " port link-aggregation group 1",
+              " quit"
+            ],
+            [
+              "system-view",
+              "interface bridge-aggregation 1",
+              " link-aggregation mode dynamic",
+              " port link-type trunk",
+              " port trunk permit vlan 10 20 30",
+              " quit",
+              "interface GigabitEthernet1/0/1",
+              " port link-aggregation group 1",
+              " quit",
+              "interface GigabitEthernet1/0/2",
+              " port link-aggregation group 1",
+              " quit"
+            ]
+          ],
+          "config_steps": [
+            "LACP 动态模式是生产推荐，可以检测单边故障；静态聚合两端都健康才有效",
+            "二层聚合（BAGG）用于交换机互联，三层聚合（RAGG）用于路由场景",
+            "物理接口加入聚合组后，流量统一走聚合接口的 VLAN/IP 配置",
+            "`display link-aggregation verbose` 中 S=Selected（参与转发），U=Unselected（备份/故障）",
+            "聚合组最大成员数默认 8 个，最多 4 个可同时选中转发（具体看型号规格）"
+          ]
+        },
+        {
+          "no": "5",
+          "title": "端口隔离",
+          "keyword": "端口隔离简介",
+          "found_at_line": 27702,
+          "config_examples": [
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ],
+            [
+              "<Device> system-view"
+            ]
+          ],
+          "config_steps": [
+            "2. 配置限制和指导",
+            "3. 配置步骤",
+            "3. 配置限制和指导",
+            "4. 配置步骤"
+          ]
+        },
+        {
+          "no": "6",
+          "title": "VLAN",
+          "keyword": "VLAN简介",
+          "found_at_line": 28345,
+          "config_examples": [
+            [
+              "system-view",
+              "vlan 10",
+              " name Office",
+              " quit",
+              "vlan batch 10 20 30 100 200",
+              "quit"
+            ],
+            [
+              "system-view",
+              "interface GigabitEthernet1/0/1",
+              " port link-type access",
+              " port access vlan 10",
+              " description PC-Finance",
+              " quit"
+            ]
+          ],
+          "config_steps": [
+            "Access 端口连终端，Trunk 端口连设备，记住这个基本规则",
+            "新建 VLAN 时用 `vlan batch` 批量创建效率更高",
+            "Trunk 口默认只允许 VLAN 1 通过，必须手动添加需要的 VLAN",
+            "VLAN 间路由需要三层接口（`interface vlan-interface`），配置 IP 作为默认网关",
+            "`display vlan` 查看所有 VLAN 及其成员端口是日常排障的第一步"
+          ]
+        },
+        {
+          "no": "7",
+          "title": "MVRP",
+          "keyword": "MVRP简介",
+          "found_at_line": 33135,
+          "config_examples": [
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ]
+          ],
+          "config_steps": []
+        },
+        {
+          "no": "8",
+          "title": "QinQ",
+          "keyword": "QinQ简介",
+          "found_at_line": 34801,
+          "config_examples": [
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ]
+          ],
+          "config_steps": []
+        },
+        {
+          "no": "9",
+          "title": "VLAN映射",
+          "keyword": "VLAN映射简介",
+          "found_at_line": 35735,
+          "config_examples": [
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ]
+          ],
+          "config_steps": []
+        },
+        {
+          "no": "10",
+          "title": "环路检测",
+          "keyword": "环路检测简介",
+          "found_at_line": 37543,
+          "config_examples": [
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ]
+          ],
+          "config_steps": []
+        },
+        {
+          "no": "11",
+          "title": "生成树",
+          "keyword": "生成树简介",
+          "found_at_line": -1,
+          "config_examples": [
+            [
+              "system-view",
+              "stp mode rstp",
+              "stp root primary",
+              "stp global enable",
+              "quit",
+              "system-view",
+              "stp mode rstp",
+              "stp root secondary",
+              "stp global enable",
+              "quit"
+            ],
+            [
+              "system-view",
+              "stp mode mstp",
+              "stp region-configuration",
+              " region-name company-network",
+              " instance 1 vlan 10 20",
+              " instance 2 vlan 30 40",
+              " revision-level 0",
+              " active region-configuration",
+              " quit",
+              "stp instance 1 root primary",
+              "stp instance 2 root secondary",
+              "stp global enable",
+              "quit",
+              "system-view",
+              "stp mode mstp",
+              "stp region-configuration",
+              " region-name company-network",
+              " instance 1 vlan 10 20",
+              " instance 2 vlan 30 40",
+              " revision-level 0",
+              " active region-configuration",
+              " quit",
+              "stp instance 2 root primary",
+              "stp instance 1 root secondary",
+              "stp global enable",
+              "quit"
+            ]
+          ],
+          "config_steps": [
+            "生产必须手动指定根桥（`stp root primary`），不要依赖自动选举",
+            "MSTP 通过多实例实现不同 VLAN 流量走不同路径（负载均衡），比 STP/RSTP 更优",
+            "MST 域配置：同一域内所有设备的 `region-name`、`instance` 映射表必须完全一致",
+            "连接终端的接入口配置 `stp edged-port`，消除端口 UP 时的 30 秒等待",
+            "`display stp brief` 中，端口角色：ROOT（根端口）= 到根桥最优路径，DESI（指定端口）= 转发，ALTE（备用）= 阻塞"
+          ]
+        },
+        {
+          "no": "12",
+          "title": "LLDP",
+          "keyword": "LLDP简介",
+          "found_at_line": 43933,
+          "config_examples": [
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ]
+          ],
+          "config_steps": []
+        },
+        {
+          "no": "13",
+          "title": "L2PT",
+          "keyword": "L2PT简介",
+          "found_at_line": 46886,
+          "config_examples": [
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ]
+          ],
+          "config_steps": []
+        },
+        {
+          "no": "13",
+          "title": "DHCP Snooping",
+          "keyword": "DHCP Snooping简介",
+          "found_at_line": -1,
+          "config_examples": [
+            [
+              "system-view",
+              "dhcp snooping enable",
+              "interface GigabitEthernet1/0/1",
+              " dhcp snooping trust",
+              " quit",
+              "interface GigabitEthernet1/0/2",
+              " dhcp snooping binding record",
+              " quit",
+              "quit"
+            ],
+            [
+              "system-view",
+              "dhcp snooping enable vlan 100",
+              "vlan 100",
+              " dhcp snooping trust interface GigabitEthernet1/0/1   # 上行口为信任口",
+              " dhcp snooping binding record                          # 开启绑定记录",
+              " quit",
+              "quit"
+            ]
+          ],
+          "config_steps": [
+            "DHCP Snooping = 区分信任/不信任端口，只有信任端口才允许 DHCP 响应通过",
+            "一定记得配 `dhcp snooping trust` 在上行/DHCP 服务器连接口，否则合法 DHCP 也被阻断",
+            "`dhcp snooping binding record` 建立的 IP+MAC 绑定表是 ARP Detection、IP Source Guard 的基础",
+            "多 VLAN 环境用 `dhcp snooping enable vlan xxx` 更精细，不影响其他 VLAN",
+            "`display dhcp snooping binding` 可用于排查：某 PC 获取了哪个 IP，从哪个端口接入"
+          ]
+        },
+        {
+          "no": "14",
+          "title": "端口镜像",
+          "keyword": "端口镜像简介",
+          "found_at_line": -1,
+          "config_examples": [
+            [
+              "system-view",
+              "mirroring-group 1 local",
+              "mirroring-group 1 mirroring-port GigabitEthernet1/0/1 GigabitEthernet1/0/2 both",
+              "mirroring-group 1 monitor-port GigabitEthernet1/0/3",
+              "interface GigabitEthernet1/0/3",
+              " undo stp enable",
+              " quit",
+              "quit"
+            ],
+            [
+              "display mirroring-group all"
+            ]
+          ],
+          "config_steps": [
+            "`mirroring-group N local` + `mirroring-port` + `monitor-port` 三步配置本地镜像",
+            "目的端口必须执行 `undo stp enable`，专用于镜像流量分析",
+            "`both` 方向适合全流量审计，`inbound` 适合监控访问请求，`outbound` 适合监控响应",
+            "一个镜像组支持多个源端口，一条命令空格分隔多个接口即可",
+            "`display mirroring-group all` 确认 Status 为 Active 才正常工作"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l3_service",
+      "title": "三层技术-IP业务配置指导",
+      "chapters": [
+        {
+          "no": "1",
+          "title": "ARP",
+          "keyword": "ARP简介",
+          "found_at_line": 48032,
+          "config_examples": [
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ]
+          ],
+          "config_steps": []
+        },
+        {
+          "no": "2",
+          "title": "IP地址",
+          "keyword": "IP地址简介",
+          "found_at_line": 49491,
+          "config_examples": [
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ],
+            [
+              "<Switch> system-view"
+            ]
+          ],
+          "config_steps": []
+        },
+        {
+          "no": "3",
+          "title": "DHCP",
+          "keyword": "DHCP简介",
+          "found_at_line": -1,
+          "config_examples": [
+            [
+              "system-view",
+              "dhcp enable",
+              "dhcp server ip-pool vlan10-pool",
+              " network 192.168.10.0 24",
+              " gateway-list 192.168.10.1",
+              " dns-list 114.114.114.114 8.8.8.8",
+              " expired day 1 hour 0",
+              " quit",
+              "dhcp server forbidden-ip 192.168.10.1 192.168.10.10",
+              "interface vlan-interface 10",
+              " ip address 192.168.10.1 255.255.255.0",
+              " dhcp select server",
+              " quit",
+              "quit"
+            ],
+            [
+              "system-view",
+              "dhcp enable",
+              "dhcp server ip-pool vlan20-pool",
+              " network 192.168.20.0 24",
+              " gateway-list 192.168.20.1",
+              " dns-list 114.114.114.114",
+              " quit",
+              "dhcp server ip-pool vlan30-pool",
+              " network 192.168.30.0 24",
+              " gateway-list 192.168.30.1",
+              " dns-list 114.114.114.114",
+              " quit",
+              "dhcp server forbidden-ip 192.168.20.1 192.168.20.20",
+              "dhcp server forbidden-ip 192.168.30.1 192.168.30.20",
+              "interface vlan-interface 20",
+              " ip address 192.168.20.1 255.255.255.0",
+              " dhcp select server",
+              " quit",
+              "interface vlan-interface 30",
+              " ip address 192.168.30.1 255.255.255.0",
+              " dhcp select server",
+              " quit",
+              "quit"
+            ]
+          ],
+          "config_steps": [
+            "配置顺序：`dhcp enable` → 创建地址池（网段/网关/DNS）→ 排除固定 IP → 接口绑定服务器",
+            "`dhcp server forbidden-ip` 排除的是不参与动态分配的地址，网关 IP 必须排除",
+            "默认租期 1 天，家用/访客网络可缩短，固定设备可延长甚至设为无限 (`expired unlimited`)",
+            "`display dhcp server binding` 是排查客户端 IP 分配问题的第一工具",
+            "H3C 设备上 DHCP 服务器地址池按接收接口自动匹配（与接口同网段的地址池生效）"
+          ]
+        },
+        {
+          "no": "4",
+          "title": "域名解析",
+          "keyword": "域名解析简介",
+          "found_at_line": 56734,
+          "config_examples": [
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ]
+          ],
+          "config_steps": []
+        },
+        {
+          "no": "5",
+          "title": "IPv6基础",
+          "keyword": "IPv6基础简介",
+          "found_at_line": -1,
+          "config_examples": [],
+          "config_steps": []
+        },
+        {
+          "no": "6",
+          "title": "DHCPv6",
+          "keyword": "DHCPv6简介",
+          "found_at_line": -1,
+          "config_examples": [],
+          "config_steps": []
+        },
+        {
+          "no": "7",
+          "title": "隧道",
+          "keyword": "隧道简介",
+          "found_at_line": 69043,
+          "config_examples": [
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ]
+          ],
+          "config_steps": [
+            "2. 配置步骤"
+          ]
+        },
+        {
+          "no": "8",
+          "title": "GRE",
+          "keyword": "GRE简介",
+          "found_at_line": 70706,
+          "config_examples": [
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ],
+            [
+              "<SwitchA> system-view"
+            ]
+          ],
+          "config_steps": []
+        }
+      ]
+    },
+    {
+      "id": "routing",
+      "title": "三层技术-IP路由配置指导",
+      "chapters": [
+        {
+          "no": "1",
+          "title": "IP路由基础",
+          "keyword": "IP路由基础",
+          "found_at_line": 73243,
+          "config_examples": [
+            [
+              "<SwitchA> system-view"
+            ],
+            [
+              "<SwitchB> system-view"
+            ],
+            [
+              "<SwitchC> system-view"
+            ]
+          ],
+          "config_steps": [
+            "3. 配置步骤"
+          ]
+        },
+        {
+          "no": "2",
+          "title": "静态路由",
+          "keyword": "静态路由简介",
+          "found_at_line": 72782,
+          "config_examples": [
+            [
+              "system-view",
+              "ip route-static 192.168.20.0 24 10.0.0.2",
+              "ip route-static 172.16.0.0 16 10.0.0.2 description To-HQ-Network",
+              "ip route-static 0.0.0.0 0 10.1.1.1",
+              "quit"
+            ],
+            [
+              "system-view",
+              "ip route-static 192.168.100.0 24 10.0.0.2",
+              "ip route-static 192.168.100.0 24 10.0.0.6 preference 100",
+              "quit"
+            ]
+          ],
+          "config_steps": [
+            "2. 配置步骤",
+            "2. 配置步骤"
+          ]
+        },
+        {
+          "no": "3",
+          "title": "RIP",
+          "keyword": "RIP简介",
+          "found_at_line": 74340,
+          "config_examples": [
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ]
+          ],
+          "config_steps": []
+        },
+        {
+          "no": "4",
+          "title": "OSPF",
+          "keyword": "OSPF简介",
+          "found_at_line": 78257,
+          "config_examples": [
+            [
+              "system-view",
+              "router id 10.1.0.1",
+              "ospf 1",
+              " area 0",
+              "  network 192.168.10.0 0.0.0.255",
+              "  network 192.168.20.0 0.0.0.255",
+              "  network 10.0.0.0 0.0.0.3",
+              "  quit",
+              "quit"
+            ],
+            [
+              "system-view",
+              "router id 10.1.1.1",
+              "ospf 1",
+              " area 0",
+              "  network 10.0.0.0 0.0.0.3",
+              "  quit",
+              " area 1",
+              "  network 192.168.10.0 0.0.0.255",
+              "  network 192.168.20.0 0.0.0.255",
+              "  quit",
+              "quit"
+            ]
+          ],
+          "config_steps": [
+            "Router-ID 用 `router id` 命令手动配置，建议用环回口地址（稳定不变）",
+            "`network` 命令宣告的是反掩码（0=匹配，255=不匹配），与子网掩码相反",
+            "Area 0 是骨干区域，所有区域必须连接 Area 0，ABR 负责跨区域路由汇总",
+            "`display ospf peer` 中邻居状态为 Full 才表示正常建立了邻接关系",
+            "S5570S-EI 是交换机，OSPF 用于三层 VLAN 接口间路由，不是 WAN 路由器场景"
+          ]
+        },
+        {
+          "no": "5",
+          "title": "IS-IS",
+          "keyword": "IS-IS简介",
+          "found_at_line": 84768,
+          "config_examples": [
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ]
+          ],
+          "config_steps": []
+        },
+        {
+          "no": "6",
+          "title": "BGP",
+          "keyword": "BGP简介",
+          "found_at_line": -1,
+          "config_examples": [],
+          "config_steps": []
+        },
+        {
+          "no": "7",
+          "title": "策略路由",
+          "keyword": "策略路由简介",
+          "found_at_line": 110645,
+          "config_examples": [
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ]
+          ],
+          "config_steps": []
+        },
+        {
+          "no": "8",
+          "title": "路由策略",
+          "keyword": "路由策略简介",
+          "found_at_line": 120790,
+          "config_examples": [
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ]
+          ],
+          "config_steps": []
+        }
+      ]
+    },
+    {
+      "id": "acl_qos",
+      "title": "ACL和QoS配置指导",
+      "chapters": [
+        {
+          "no": "1",
+          "title": "ACL",
+          "keyword": "ACL简介",
+          "found_at_line": 154344,
+          "config_examples": [
+            [
+              "system-view",
+              "acl basic 2000",
+              " rule 5 permit source 10.0.0.0 0.0.0.255",
+              " rule 10 deny source any",
+              " quit",
+              "line vty 0 63",
+              " acl 2000 inbound",
+              " quit",
+              "quit"
+            ],
+            [
+              "system-view",
+              "time-range work-hours 08:00 to 18:00 working-day",
+              "acl advanced 3000",
+              " rule 5 permit ip source 192.168.1.0 0.0.0.255 destination 192.168.100.0 0.0.0.255",
+              " rule 10 permit ip source 192.168.2.0 0.0.0.255 destination 192.168.100.0 0.0.0.255 time-range work-hours",
+              " rule 15 deny ip source any destination 192.168.100.0 0.0.0.255",
+              " quit",
+              "interface GigabitEthernet1/0/1",
+              " packet-filter 3000 outbound",
+              " quit",
+              "quit"
+            ]
+          ],
+          "config_steps": [
+            "基本 ACL（2000-2999）只能匹配源 IP，尽量靠近目标应用；高级 ACL（3000-3999）在靠近源头应用",
+            "规则 rule-id 建议用 5 的倍数（5,10,15...），方便后续在中间插入规则",
+            "末尾的隐式 deny 不计数，需要显式写 `rule deny ip source any` 才能看到拒绝计数",
+            "`display acl 3000` 中每条规则后的 `(N matches)` 是匹配计数，用于排障",
+            "反掩码：0 = 必须匹配，255 = 忽略，与子网掩码相反（255.255.255.0 → 0.0.0.255）"
+          ]
+        },
+        {
+          "no": "2",
+          "title": "QoS",
+          "keyword": "QoS简介",
+          "found_at_line": -1,
+          "config_examples": [],
+          "config_steps": []
+        },
+        {
+          "no": "3",
+          "title": "时间段",
+          "keyword": "时间段简介",
+          "found_at_line": 160500,
+          "config_examples": [
+            [
+              "system-view"
+            ],
+            [
+              "<Device> system-view"
+            ]
+          ],
+          "config_steps": [
+            "3. 配置步骤"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "title": "安全配置指导",
+      "chapters": [
+        {
+          "no": "1",
+          "title": "AAA",
+          "keyword": "AAA简介",
+          "found_at_line": 161182,
+          "config_examples": [
+            [
+              "system-view",
+              "local-user admin class manage",
+              " password simple Admin@2024",
+              " service-type ssh telnet terminal",
+              " authorization-attribute user-role network-admin",
+              " quit",
+              "local-user readonly class manage",
+              " password simple Read@2024",
+              " service-type ssh telnet terminal",
+              " authorization-attribute user-role network-operator",
+              " quit",
+              "line vty 0 63",
+              " authentication-mode scheme",
+              " user-role network-operator",
+              " quit",
+              "quit"
+            ],
+            [
+              "system-view",
+              "radius scheme corp-radius",
+              " primary authentication 10.1.1.100 1812",
+              " primary accounting 10.1.1.100 1813",
+              " key authentication cipher Radius@Secret123",
+              " key accounting cipher Radius@Secret123",
+              " user-name-format without-domain",
+              " quit",
+              "domain corp",
+              " authentication login radius-scheme corp-radius local",
+              " authorization login radius-scheme corp-radius local",
+              " accounting login none",
+              " quit",
+              "line vty 0 63",
+              " authentication-mode scheme",
+              " quit",
+              "quit"
+            ]
+          ],
+          "config_steps": [
+            "本地用户分 `manage`（管理）和 `network`（接入）两类，不能混用",
+            "RADIUS + 本地兜底是生产最佳实践：`authentication login radius-scheme xxx local`",
+            "`user-role network-admin` = 全权限，`network-operator` = 只读",
+            "登录时用户名格式：`user@domain`（如 `admin@corp`），未指定域名走 default 域",
+            "RADIUS 端口：认证默认 1812，计费默认 1813（标准端口，部分旧设备用 1645/1646）"
+          ]
+        },
+        {
+          "no": "2",
+          "title": "802.1X",
+          "keyword": "802.1X简介",
+          "found_at_line": -1,
+          "config_examples": [
+            [
+              "system-view",
+              "local-user localuser class network",
+              " password simple 123456TESTplat&!",
+              " service-type lan-access",
+              " quit",
+              "radius scheme radius1",
+              " primary authentication 10.1.1.1          # 主 RADIUS 服务器 IP",
+              " primary accounting 10.1.1.1",
+              " secondary authentication 10.1.1.2        # 备用 RADIUS 服务器 IP",
+              " secondary accounting 10.1.1.2",
+              " key authentication simple name           # 认证共享密钥（与 RADIUS 服务器一致）",
+              " key accounting simple money              # 计费共享密钥",
+              " user-name-format without-domain          # 发给 RADIUS 的用户名不带域名后缀",
+              " quit",
+              "domain bbb",
+              " authentication lan-access radius-scheme radius1 local   # 先 RADIUS，失败后本地",
+              " authorization lan-access radius-scheme radius1 local",
+              " accounting lan-access radius-scheme radius1 local",
+              " quit",
+              "dot1x",
+              "interface GigabitEthernet1/0/1",
+              " dot1x",
+              " dot1x port-method macbased               # 基于 MAC 地址认证（默认）",
+              " dot1x mandatory-domain bbb              # 强制使用域 bbb 认证",
+              " quit",
+              "quit"
+            ],
+            [
+              "system-view",
+              "interface GigabitEthernet1/0/2",
+              " dot1x",
+              " dot1x port-method portbased",
+              " dot1x port-control auto",
+              " dot1x guest-vlan 10                      # 认证失败/超时→进入 VLAN 10",
+              " quit",
+              "quit"
+            ]
+          ],
+          "config_steps": [
+            "全局 `dot1x` + 接口 `dot1x` 两步都要开，缺一不可",
+            "企业建议：RADIUS 认证 + 本地备用（`radius-scheme xxx local`）",
+            "`macbased`（默认）适合一口接多设备（HUB/IP话机）；`portbased` 适合单用户专用口",
+            "`mandatory-domain` 简化用户操作，用户只需输入 `用户名` 不用加 `@域名`",
+            "Guest VLAN 让认证失败用户能下载客户端/联系 IT，不是完全断网"
+          ]
+        },
+        {
+          "no": "3",
+          "title": "MAC地址认证",
+          "keyword": "MAC地址认证简介",
+          "found_at_line": 173124,
+          "config_examples": [
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ]
+          ],
+          "config_steps": []
+        },
+        {
+          "no": "4",
+          "title": "Portal认证",
+          "keyword": "Portal简介",
+          "found_at_line": 175697,
+          "config_examples": [
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ]
+          ],
+          "config_steps": []
+        },
+        {
+          "no": "5",
+          "title": "端口安全",
+          "keyword": "端口安全简介",
+          "found_at_line": 183022,
+          "config_examples": [
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ]
+          ],
+          "config_steps": []
+        },
+        {
+          "no": "6",
+          "title": "PKI",
+          "keyword": "PKI简介",
+          "found_at_line": 188296,
+          "config_examples": [
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ]
+          ],
+          "config_steps": []
+        },
+        {
+          "no": "7",
+          "title": "IPsec",
+          "keyword": "IPsec简介",
+          "found_at_line": 191623,
+          "config_examples": [
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ]
+          ],
+          "config_steps": []
+        },
+        {
+          "no": "8",
+          "title": "SSH",
+          "keyword": "SSH简介",
+          "found_at_line": 197308,
+          "config_examples": [
+            [
+              "system-view",
+              "public-key local create rsa",
+              "public-key local create dsa",
+              "ssh server enable",
+              "ssh server version 2",
+              "ssh server timeout 60",
+              "ssh server authentication-retries 3",
+              "line vty 0 63",
+              " authentication-mode scheme",
+              " protocol inbound ssh",
+              " quit",
+              "local-user admin class manage",
+              " password cipher Admin@2024Secure",
+              " service-type ssh",
+              " authorization-attribute user-role network-admin",
+              " quit",
+              "local-user monitor class manage",
+              " password cipher Monitor@2024",
+              " service-type ssh",
+              " authorization-attribute user-role network-operator",
+              " quit",
+              "quit"
+            ],
+            [
+              "system-view",
+              "sftp server enable",
+              "local-user sftpuser class manage",
+              " password cipher Sftp@2024",
+              " service-type ssh",
+              " authorization-attribute user-role network-operator",
+              " quit",
+              "quit"
+            ]
+          ],
+          "config_steps": [
+            "必须先 `public-key local create rsa` 再 `ssh server enable`，顺序不能错",
+            "`protocol inbound ssh` 在 VTY 上配置，禁止 Telnet 只允许 SSH",
+            "本地用户 `service-type` 必须包含 `ssh`，否则用 SSH 能登录但立即断开",
+            "`ssh server version 2` 只允许 SSHv2，生产环境必须配置",
+            "SFTP 需要单独 `sftp server enable`，与 SSH 是独立服务"
+          ]
+        },
+        {
+          "no": "9",
+          "title": "SSL",
+          "keyword": "SSL简介",
+          "found_at_line": 202736,
+          "config_examples": [
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ]
+          ],
+          "config_steps": [
+            "2. 配置步骤"
+          ]
+        },
+        {
+          "no": "10",
+          "title": "IP Source Guard",
+          "keyword": "IP Source Guard简介",
+          "found_at_line": 203258,
+          "config_examples": [
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ]
+          ],
+          "config_steps": []
+        },
+        {
+          "no": "11",
+          "title": "ARP攻击防御",
+          "keyword": "ARP攻击防御简介",
+          "found_at_line": 204533,
+          "config_examples": [
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ],
+            [
+              "<Device> system-view"
+            ]
+          ],
+          "config_steps": [
+            "1. 配置限制和指导",
+            "2. 配置步骤",
+            "3. 配置步骤"
+          ]
+        },
+        {
+          "no": "12",
+          "title": "FIPS",
+          "keyword": "FIPS简介",
+          "found_at_line": 208404,
+          "config_examples": [
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ]
+          ],
+          "config_steps": []
+        }
+      ]
+    },
+    {
+      "id": "reliability",
+      "title": "可靠性配置指导",
+      "chapters": [
+        {
+          "no": "1",
+          "title": "以太网OAM",
+          "keyword": "以太网OAM简介",
+          "found_at_line": 210112,
+          "config_examples": [
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ]
+          ],
+          "config_steps": []
+        },
+        {
+          "no": "2",
+          "title": "DLDP",
+          "keyword": "DLDP简介",
+          "found_at_line": 212622,
+          "config_examples": [
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ]
+          ],
+          "config_steps": []
+        },
+        {
+          "no": "3",
+          "title": "RRPP",
+          "keyword": "RRPP简介",
+          "found_at_line": 214302,
+          "config_examples": [
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ]
+          ],
+          "config_steps": []
+        },
+        {
+          "no": "4",
+          "title": "Smart Link",
+          "keyword": "Smart Link简介",
+          "found_at_line": 220648,
+          "config_examples": [
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ]
+          ],
+          "config_steps": []
+        },
+        {
+          "no": "5",
+          "title": "Monitor Link",
+          "keyword": "Monitor Link简介",
+          "found_at_line": 222266,
+          "config_examples": [
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ]
+          ],
+          "config_steps": [
+            "2. 配置步骤"
+          ]
+        },
+        {
+          "no": "6",
+          "title": "VRRP",
+          "keyword": "VRRP简介",
+          "found_at_line": 222908,
+          "config_examples": [
+            [
+              "<SwitchA> system-view",
+              "interface vlan-interface 10",
+              " ip address 192.168.10.2 255.255.255.0",
+              " vrrp vrid 1 virtual-ip 192.168.10.1",
+              " vrrp vrid 1 priority 110",
+              " vrrp vrid 1 preempt-mode delay 5000",
+              " quit",
+              "quit",
+              "<SwitchB> system-view",
+              "interface vlan-interface 10",
+              " ip address 192.168.10.3 255.255.255.0",
+              " vrrp vrid 1 virtual-ip 192.168.10.1",
+              " vrrp vrid 1 priority 100",
+              " vrrp vrid 1 preempt-mode delay 5000",
+              " quit",
+              "quit"
+            ],
+            [
+              "interface vlan-interface 10",
+              " vrrp vrid 1 virtual-ip 192.168.10.1",
+              " vrrp vrid 1 priority 110",
+              " vrrp vrid 1 preempt-mode delay 5000",
+              " quit",
+              "interface vlan-interface 20",
+              " vrrp vrid 2 virtual-ip 192.168.20.1",
+              " vrrp vrid 2 priority 90",
+              " vrrp vrid 2 preempt-mode delay 5000",
+              " quit",
+              "interface vlan-interface 10",
+              " vrrp vrid 1 virtual-ip 192.168.10.1",
+              " vrrp vrid 1 priority 100",
+              " vrrp vrid 1 preempt-mode delay 5000",
+              " quit",
+              "interface vlan-interface 20",
+              " vrrp vrid 2 virtual-ip 192.168.20.1",
+              " vrrp vrid 2 priority 110",
+              " vrrp vrid 2 preempt-mode delay 5000",
+              " quit"
+            ]
+          ],
+          "config_steps": [
+            "终端配置：默认网关设为 VRRP 虚拟 IP，不要配具体设备的接口 IP",
+            "Master 优先级建议 110，Backup 保持默认 100，差值 10 即可",
+            "抢占延迟建议 5000 厘秒（50秒），给 OSPF/STP 等协议收敛留出时间",
+            "多 VLAN 场景建议配置错峰 Master（负载均衡），充分利用两台设备",
+            "`display vrrp verbose` 中 State: Master = 当前主设备，State: Backup = 备用"
+          ]
+        },
+        {
+          "no": "7",
+          "title": "BFD",
+          "keyword": "BFD简介",
+          "found_at_line": 227451,
+          "config_examples": [
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ]
+          ],
+          "config_steps": [
+            "1. 配置限制和指导",
+            "2. 配置步骤"
+          ]
+        },
+        {
+          "no": "8",
+          "title": "Track",
+          "keyword": "Track简介",
+          "found_at_line": 228353,
+          "config_examples": [
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ]
+          ],
+          "config_steps": []
+        }
+      ]
+    },
+    {
+      "id": "mgmt",
+      "title": "网络管理和监控配置指导",
+      "chapters": [
+        {
+          "no": "1",
+          "title": "系统维护与调试",
+          "keyword": "系统维护",
+          "found_at_line": 5007,
+          "config_examples": [
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ]
+          ],
+          "config_steps": [
+            "1. 配置通过 Console 口登录设备时无需认证（none）",
+            "2. 配置通过 Console 口登录设备时采用密码认证（password）",
+            "3. 配置通过 Console 口登录设备时采用 AAA 认证（scheme）",
+            "1. 配置限制和指导",
+            "2. 配置步骤"
+          ]
+        },
+        {
+          "no": "2",
+          "title": "NQA",
+          "keyword": "NQA简介",
+          "found_at_line": 234638,
+          "config_examples": [
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ]
+          ],
+          "config_steps": []
+        },
+        {
+          "no": "3",
+          "title": "NTP",
+          "keyword": "NTP简介",
+          "found_at_line": 240788,
+          "config_examples": [
+            [
+              "system-view",
+              "clock timezone China-Standard-Time add 8 0 0",
+              "ntp-service enable",
+              "ntp-service unicast-server 210.72.145.44 priority",
+              "ntp-service unicast-server 133.100.11.8",
+              "ntp-service unicast-server 10.0.0.1 priority",
+              "quit"
+            ],
+            [
+              "system-view",
+              "ntp-service enable",
+              "ntp-service authentication enable",
+              "ntp-service authentication-keyid 1 authentication-mode md5 simple NtpKey123",
+              "ntp-service reliable authentication-keyid 1",
+              "ntp-service unicast-server 10.0.0.1 authentication-keyid 1 priority",
+              "quit"
+            ]
+          ],
+          "config_steps": [
+            "配置顺序：`clock timezone` → `ntp-service enable` → `ntp-service unicast-server`",
+            "中国时区：`clock timezone China-Standard-Time add 8 0 0`",
+            "`display ntp-service status` 中 Clock status: synchronized = 同步成功",
+            "配多个 NTP 服务器时，加 `priority` 标记优先使用的服务器",
+            "企业网络建议有 1-2 台内网 NTP 服务器，其他设备同步到内网 NTP，减少对外依赖"
+          ]
+        },
+        {
+          "no": "4",
+          "title": "PoE",
+          "keyword": "PoE简介",
+          "found_at_line": 22592,
+          "config_examples": [
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ]
+          ],
+          "config_steps": []
+        },
+        {
+          "no": "5",
+          "title": "SNMP",
+          "keyword": "SNMP简介",
+          "found_at_line": 245788,
+          "config_examples": [
+            [
+              "system-view",
+              "snmp-agent",
+              "snmp-agent sys-info version v2c",
+              "snmp-agent sys-info contact admin@company.com",
+              "snmp-agent sys-info location Datacenter-Rack-A1",
+              "snmp-agent community read MonitorRead123",
+              "snmp-agent trap enable",
+              "snmp-agent target-host trap address udp-domain 10.0.0.100 params securityname MonitorRead123",
+              "quit"
+            ],
+            [
+              "system-view",
+              "snmp-agent",
+              "snmp-agent sys-info version v3",
+              "snmp-agent group v3 MonitorGroup privacy",
+              "snmp-agent usm-user v3 nmsuser MonitorGroup simple authentication-mode sha AuthPass123 privacy-mode aes128 PrivPass456",
+              "snmp-agent trap enable",
+              "snmp-agent target-host trap address udp-domain 10.0.0.100 params securityname nmsuser v3 privacy",
+              "quit"
+            ]
+          ],
+          "config_steps": [
+            "v2c 用 Community 认证，简单但不加密；v3 支持认证+加密，安全性高",
+            "`snmp-agent trap enable` 后需配 `target-host` 才能发出 Trap",
+            "建议配合 ACL 限制 SNMP 访问源（`snmp-agent community read xxx acl 2000`）"
+          ]
+        },
+        {
+          "no": "6",
+          "title": "RMON",
+          "keyword": "RMON简介",
+          "found_at_line": 247165,
+          "config_examples": [
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ],
+            [
+              "system-view"
+            ]
+          ],
+          "config_steps": [
+            "1. 配置限制和指导",
+            "2. 配置步骤",
+            "1. 配置限制和指导",
+            "2. 配置步骤"
+          ]
+        },
+        {
+          "no": "7",
+          "title": "信息中心",
+          "keyword": "信息中心简介",
+          "found_at_line": 260792,
+          "config_examples": [
+            [
+              "<PRI>Timestamp",
+              "Sysname %%vvModu"
+            ],
+            [
+              "<PRI>Timestamp",
+              "Sysname %vvModule"
+            ],
+            [
+              "<PRI> Timestamp",
+              "Sysname Devtype"
+            ]
+          ],
+          "config_steps": []
+        }
+      ]
+    }
+  ]
+}
